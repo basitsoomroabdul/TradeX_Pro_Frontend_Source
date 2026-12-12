@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08142f" />
+  <title>TradeX Pro — Trading Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">T</span><span>TradeX <b>Pro</b></span></a>
+      <nav class="main-nav">
+        <a class="active" href="#">Trade</a><a href="#vault">Vault</a><a href="#markets">Markets</a><a href="#activity">Activity</a><a href="#referrals">Referrals</a>
+      </nav>
+      <div class="top-actions">
+        <button class="wallet-pill" id="walletBtn">▣ <span>0x8B…1248</span></button>
+        <button class="icon-btn" aria-label="Notifications">♧</button>
+        <button class="avatar" aria-label="Profile">AB</button>
+      </div>
+      <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+    </header>
+
+    <section class="workspace">
+      <div class="left-column">
+        <section class="chart-panel panel">
+          <div class="chart-heading">
+            <div>
+              <div class="pair"><span class="coin bitcoin">₿</span><span>BTC/USDT</span><span class="caret">⌄</span></div>
+              <div class="price-line"><strong id="mainPrice">97,417.05</strong><span class="change positive">▲ 8.74%</span></div>
+            </div>
+            <div class="chart-tools">
+              <div class="timeframes" id="timeframes">
+                <button>1m</button><button>5m</button><button>1h</button><button class="selected">8h</button><button>1D</button><button>1W</button>
+              </div>
+              <div class="tool-icons"><button title="Add indicator">＋</button><button title="Settings">⚙</button><button title="Fullscreen">⛶</button><button title="Snapshot">▣</button></div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div class="y-labels"><span>98k</span><span>97.5k</span><span>97k</span><span>96.5k</span><span>96k</span><span>95.5k</span><span>95k</span><span>94.5k</span></div>
+            <canvas id="chart" aria-label="BTC USDT candlestick chart"></canvas>
+            <div class="price-guide"><span>97,401</span></div>
+            <div class="chart-tooltip"><small>11 Dec 2024</small><b>$24,742.21</b></div>
+            <div class="x-labels"><span>17:00</span><span>17:30</span><span>18:00</span><span>18:30</span><span>19:00</span><span>19:30</span><span>20:00</span><span>20:30</span><span>21:00</span><span>21:30</span><span>22:00</span></div>
+          </div>
+        </section>
+
+        <section class="market-strip" id="markets">
+          <article class="market-card"><div class="market-top"><span class="coin eth">◆</span><span>ETH/USDT</span><em class="up">▲ 1.39%</em></div><strong>$3,865.12</strong><svg viewBox="0 0 180 38" class="spark"><path d="M2 25 C25 10 32 34 52 22 S82 5 99 28 S128 36 143 14 S164 8 178 4"/></svg></article>
+          <article class="market-card"><div class="market-top"><span class="coin sol">≋</span><span>SOL/USDT</span><em class="up">▲ 2.81%</em></div><strong>$229.56</strong><svg viewBox="0 0 180 38" class="spark"><path d="M2 29 C23 28 27 4 47 15 S70 38 89 23 S113 3 132 18 S154 32 178 12"/></svg></article>
+          <article class="market-card"><div class="market-top"><span class="coin matic">∞</span><span>MATIC/USDT</span><em class="down">▼ 7.12%</em></div><strong>$0.72</strong><svg viewBox="0 0 180 38" class="spark pink"><path d="M2 8 C25 2 30 32 51 22 S76 5 95 18 S122 34 141 23 S160 24 178 28"/></svg></article>
+          <article class="market-card"><div class="market-top"><span class="coin tusd">T</span><span>TUSD/USDT</span><em class="up">▲ 0.72%</em></div><strong>$1.02</strong><svg viewBox="0 0 180 38" class="spark"><path d="M2 21 C28 34 37 7 59 18 S84 35 104 16 S135 3 150 22 S166 19 178 9"/></svg></article>
+        </section>
+      </div>
+
+      <aside class="trade-panel panel">
+        <div class="buy-sell" role="tablist"><button class="selected" data-side="buy">BUY / UP</button><button data-side="sell">SELL / DOWN</button></div>
+        <div class="field-card">
+          <div class="field-label"><span>Amount</span><span>USDT⌄</span></div>
+          <input id="amount" type="number" min="1" step="0.1" value="5.500" />
+          <div class="chips" id="amountChips"><button>1.00</button><button>2.00</button><button>5.00</button><button>10.00</button><button>15.00</button></div>
+        </div>
+        <div class="field-card leverage-card">
+          <div class="field-label"><span>Contract duration</span><span class="risk">Sandbox</span></div>
+          <div class="big-value" id="durationLabel">1 Minute</div>
+          <input type="range" min="0" max="1" value="0" id="durationRange" />
+          <div class="range-labels"><span>30 sec</span><span>1 min</span></div>
+        </div>
+        <div class="field-card">
+          <div class="field-label"><span>Risk limit</span><span>USDT⌄</span></div>
+          <div class="big-value">-10%</div>
+          <div class="chips"><button>0%</button><button class="chosen">-10%</button><button>-25%</button><button>-50%</button><button>-75%</button></div>
+        </div>
+        <div class="field-card">
+          <div class="field-label"><span>Illustrative payout</span><span>Demo</span></div>
+          <div class="big-value">+80%</div>
+          <div class="chips"><button>25%</button><button>50%</button><button class="chosen">80%</button><button>100%</button><button>150%</button></div>
+        </div>
+        <button class="place-order" id="placeOrder">Place UP Trade</button>
+        <div class="order-details">
+          <div><span>Reference price</span><b id="refPrice">97,417.05</b></div>
+          <div><span>Estimated payout</span><b id="payout">9.90 USDT</b></div>
+          <div><span>Platform fee</span><b>0.00 USDT</b></div>
+          <div><span>Mode</span><b class="demo-tag">Sandbox only</b></div>
+        </div>
+        <p class="disclaimer">Demo interface only. No real orders, deposits, withdrawals or financial returns are processed.</p>
+      </aside>
+    </section>
+
+    <section class="lower-content" id="activity">
+      <div class="section-head"><div><h2>Open contracts</h2><p>Track your active sandbox positions</p></div><span class="live-dot">● Demo feed</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Contract</th><th>Market</th><th>Direction</th><th>Amount</th><th>Entry price</th><th>Duration</th><th>Status</th></tr></thead><tbody id="contracts"><tr class="empty-row"><td colspan="7">No active contracts. Place a demo trade to see it here.</td></tr></tbody></table></div>
+    </section>
+    <footer><span>© 2026 TradeX Pro</span><span>Sandbox UI · Market data is illustrative · Not investment advice</span></footer>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
